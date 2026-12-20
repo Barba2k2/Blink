@@ -71,6 +71,7 @@ struct BlinkMacApp: App {
       monitor.start()
       await pairing.start()
       while !Task.isCancelled {
+        await pairing.setStatus(monitor.status)
         await networkInfo.refreshLocal()
         await speedTests.runIfDue(
           isOnline: monitor.status == .online,
