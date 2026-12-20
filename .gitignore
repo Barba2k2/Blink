@@ -6,3 +6,4 @@ DerivedData/
 .swiftpm/
 .claude/tmp/
 Apps/*/Info.plist
+.claude/
