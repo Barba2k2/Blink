@@ -92,16 +92,6 @@
         }
       }
     },
-    "Open Blink on your Mac, choose Pair iPhone and type the 8-digit code.": {
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abra o Blink no Mac, escolha Parear iPhone e digite o código de 8 dígitos."
-          }
-        }
-      }
-    },
     "Code": {
       "localizations": {
         "pt-BR": {
@@ -128,6 +118,366 @@
           "stringUnit": {
             "state": "translated",
             "value": "Desparear"
+          }
+        }
+      }
+    },
+    "Status": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
+          }
+        }
+      }
+    },
+    "History": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Histórico"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes"
+          }
+        }
+      }
+    },
+    "Last 7 days": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Últimos 7 dias"
+          }
+        }
+      }
+    },
+    "Outages": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quedas"
+          }
+        }
+      }
+    },
+    "Downtime": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo fora"
+          }
+        }
+      }
+    },
+    "Last outage": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última queda"
+          }
+        }
+      }
+    },
+    "None": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhuma"
+          }
+        }
+      }
+    },
+    "Since": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desde"
+          }
+        }
+      }
+    },
+    "Recent activity": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atividade recente"
+          }
+        }
+      }
+    },
+    "No events yet": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhum evento ainda"
+          }
+        }
+      }
+    },
+    "Changes in your Mac's connection will show up here.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As mudanças na conexão do seu Mac aparecem aqui."
+          }
+        }
+      }
+    },
+    "Ongoing": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em andamento"
+          }
+        }
+      }
+    },
+    "Clear": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limpar"
+          }
+        }
+      }
+    },
+    "Clear history": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limpar histórico"
+          }
+        }
+      }
+    },
+    "This removes every recorded event from this iPhone.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isso remove todos os eventos registrados neste iPhone."
+          }
+        }
+      }
+    },
+    "Connected to your Mac": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectado ao seu Mac"
+          }
+        }
+      }
+    },
+    "Mac lost internet": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Mac ficou sem internet"
+          }
+        }
+      }
+    },
+    "Internet is back": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A internet voltou"
+          }
+        }
+      }
+    },
+    "Lost contact with the Mac": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contato com o Mac perdido"
+          }
+        }
+      }
+    },
+    "Blink is receiving updates.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Blink está recebendo atualizações."
+          }
+        }
+      }
+    },
+    "Your Mac stopped answering.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu Mac parou de responder."
+          }
+        }
+      }
+    },
+    "Paired Mac": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac pareado"
+          }
+        }
+      }
+    },
+    "Unpair this Mac?": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desparear este Mac?"
+          }
+        }
+      }
+    },
+    "You will need a new code to pair again.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você precisará de um novo código para parear de novo."
+          }
+        }
+      }
+    },
+    "Alerts": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alertas"
+          }
+        }
+      }
+    },
+    "Notify me about changes": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avisar sobre mudanças"
+          }
+        }
+      }
+    },
+    "About": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobre"
+          }
+        }
+      }
+    },
+    "Version": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versão"
+          }
+        }
+      }
+    },
+    "Blink shows what your Mac reports. When the Mac stops answering, that is not the same as the internet being down.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Blink mostra o que o seu Mac informa. Quando o Mac para de responder, isso não é o mesmo que a internet estar fora do ar."
+          }
+        }
+      }
+    },
+    "Both devices must be on the same Wi-Fi network.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os dois aparelhos precisam estar na mesma rede Wi-Fi."
+          }
+        }
+      }
+    },
+    "Alerts are local notifications. iOS pauses Blink in the background, so they can be late or missing while it is closed.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os alertas são notificações locais. O iOS suspende o Blink em segundo plano, então podem chegar atrasados ou faltar com o app fechado."
+          }
+        }
+      }
+    },
+    "Open Blink on your Mac": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra o Blink no Mac"
+          }
+        }
+      }
+    },
+    "Choose Pair iPhone from the menu": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha Parear iPhone no menu"
+          }
+        }
+      }
+    },
+    "Type the 8-digit code below": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digite abaixo o código de 8 dígitos"
+          }
+        }
+      }
+    },
+    "Uptime": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disponibilidade"
           }
         }
       }

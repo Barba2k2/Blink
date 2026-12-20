@@ -6,7 +6,7 @@ struct PhoneRootView: View {
 
   var body: some View {
     if let code {
-      MacStatusView(pairingCode: code) {
+      PhoneTabsView(pairingCode: code) {
         try? KeychainStore(service: "app.blink.pairing").write(nil, for: "pairingCode")
         self.code = nil
       }
