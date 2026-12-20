@@ -43,6 +43,15 @@ public final class PairingService {
     await start()
   }
 
+  /// Sets what the iPhone sees until the next outage event.
+  public func setStatus(_ status: ConnectionStatus) async {
+    switch status {
+    case .offline: await sender?.setState(.offline)
+    case .online: await sender?.setState(.online)
+    case .unknown: break
+    }
+  }
+
   public func notify(_ event: DetectionEvent) async {
     await sender?.send(event.isRecovery ? .online : .offline)
   }

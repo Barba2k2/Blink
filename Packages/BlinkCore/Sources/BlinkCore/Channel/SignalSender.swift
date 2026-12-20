@@ -10,6 +10,8 @@ public actor SignalSender {
   /// Each connection only gets messages once it has sent its nonce.
   private var connections: [ObjectIdentifier: PairedConnection] = [:]
   private var sequence = 0
+  /// What heartbeats repeat, so a receiver that connects mid-outage learns the real state.
+  private var state: SignalKind = .online
   private var heartbeat: Task<Void, Never>?
 
   public init(pairingCode: String) {
@@ -42,13 +44,18 @@ public actor SignalSender {
     heartbeat?.cancel()
     heartbeat = Task {
       while !Task.isCancelled {
-        await send(.heartbeat)
+        await send(state)
         try? await Task.sleep(for: interval)
       }
     }
   }
 
+  public func setState(_ kind: SignalKind) {
+    state = kind
+  }
+
   public func send(_ kind: SignalKind) {
+    if kind != .heartbeat { state = kind }
     sequence += 1
     for paired in connections.values {
       guard let nonce = paired.nonce,
