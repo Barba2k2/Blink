@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blink: monitor de queda de internet na barra de menus do Mac</title>
+  <meta name="description" content="O Blink vigia sua conexão na barra de menus do macOS, diz o que caiu e registra cada queda. Um app para iPhone mostra o estado do seu Mac.">
+  <meta name="theme-color" content="#07080c">
+  <link rel="canonical" href="__SITE_URL__/pt/">
+  <link rel="alternate" hreflang="en" href="__SITE_URL__/">
+  <link rel="alternate" hreflang="pt-BR" href="__SITE_URL__/pt/">
+  <link rel="alternate" hreflang="x-default" href="__SITE_URL__/">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Blink">
+  <meta property="og:title" content="Blink: monitor de queda de internet na barra de menus do Mac">
+  <meta property="og:description" content="Saiba quando a internet cai, o que caiu e por quanto tempo. App de barra de menus do macOS com companheiro para iPhone.">
+  <meta property="og:url" content="__SITE_URL__/pt/">
+  <meta property="og:image" content="__SITE_URL__/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blink: monitor de queda de internet na barra de menus do Mac">
+  <meta name="twitter:description" content="Saiba quando a internet cai, o que caiu e por quanto tempo.">
+  <meta name="twitter:image" content="__SITE_URL__/assets/og.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Blink",
+    "description": "Monitor de queda de internet para a barra de menus do macOS, com companheiro para iPhone.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "macOS 14, iOS 17",
+    "image": "__SITE_URL__/assets/og.png",
+    "url": "__SITE_URL__/pt/",
+    "codeRepository": "__REPO_URL__",
+    "inLanguage": ["pt-BR", "en"]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="./"><img src="../assets/icon-192.png" alt="" width="34" height="34">Blink</a>
+      <nav class="top" aria-label="Main">
+        <a href="#features">Recursos</a>
+        <a href="#how">Como funciona</a>
+        <a href="#build">Compilar</a>
+        <a class="lang" href="../" hreflang="en" lang="en">English</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div>
+          <h1>Saiba quando sua <span>internet cai.</span></h1>
+          <p class="lead">O Blink fica na barra de menus do Mac, confirma as quedas, diz o que caiu e guarda o histórico. Seu iPhone mostra o estado do Mac.</p>
+          <div class="cta">
+            <a class="btn primary" href="__REPO_URL__">Ver no GitHub</a>
+            <a class="btn" href="#build">Compilar do código-fonte</a>
+          </div>
+          <p class="meta">Swift e SwiftUI nativos. Requer macOS 14 e iOS 17.</p>
+        </div>
+        <div class="phone"><img src="../assets/iphone-status-pt.png" alt="Blink no iPhone mostrando o Mac online, com a disponibilidade dos últimos sete dias" width="506" height="1100"></div>
+      </div>
+
+      <section id="features">
+        <h2>O que o Blink faz</h2>
+        <p class="sub">Tudo abaixo já está no app.</p>
+        <div class="grid">
+          <div class="card"><h3>Quedas confirmadas</h3><p>Testa dois alvos de controle a cada 15 segundos. Uma queda exige duas rodadas seguidas com falha, então uma requisição lenta não gera alarme falso.</p></div>
+          <div class="card"><h3>Diz o que caiu</h3><p>Quando a conexão falha, o diagnóstico aponta a camada provável em vez de só dizer "offline".</p></div>
+          <div class="card"><h3>Histórico de quedas</h3><p>Cada queda é guardada com a duração, mais uma nota de confiabilidade dos últimos 30 dias.</p></div>
+          <div class="card"><h3>Teste de velocidade</h3><p>Rode um teste de velocidade pelo menu e veja as médias. O Blink avisa quando uma VPN provavelmente está ativa.</p></div>
+          <div class="card"><h3>Rede e dispositivos</h3><p>Interface, IP local, roteador, DNS e consulta pública, mais a lista de dispositivos encontrados na sua rede.</p></div>
+          <div class="card"><h3>Alertas que chegam até você</h3><p>Notificações locais, mais ntfy, Pushover ou qualquer webhook. Você também pode adicionar seus próprios endpoints para vigiar.</p></div>
+        </div>
+      </section>
+
+      <section id="how">
+        <h2>Companheiro para iPhone</h2>
+        <p class="sub">O iPhone mostra o que o seu Mac informa, com a disponibilidade dos últimos 7 dias, o histórico de quedas e alertas.</p>
+        <ol class="steps">
+          <li><strong>Abra o Blink no Mac.</strong><br>Ele fica na barra de menus.</li>
+          <li><strong>Escolha Parear iPhone.</strong><br>O menu mostra um código de 8 dígitos, com botão para copiar.</li>
+          <li><strong>Digite o código no iPhone.</strong><br>Os dois aparelhos precisam estar na mesma rede Wi-Fi.</li>
+        </ol>
+        <p class="sub" style="margin-top:20px">As mensagens entre os aparelhos são protegidas com uma chave derivada do código, então pareie numa rede de confiança. Se o Mac parar de responder, o iPhone mostra "sem comunicação", o que não é o mesmo que a internet estar fora do ar.</p>
+      </section>
+
+      <section id="build">
+        <h2>Compilar do código-fonte</h2>
+        <p class="sub">Ainda não há download pronto. Clone o repositório e compile com o Xcode.</p>
+<pre><code>xcodegen generate
+cd Packages/BlinkCore &amp;&amp; swift test
+swiftlint lint --quiet</code></pre>
+        <p class="sub">Depois abra o <code>Blink.xcodeproj</code> gerado e rode o esquema <code>BlinkMac</code> ou <code>BlinkPhone</code>.</p>
+      </section>
+    </main>
+
+    <footer>
+      <span>Blink</span>
+      <span><a href="__REPO_URL__">Código no GitHub</a> · <a href="../" hreflang="en" lang="en">English</a></span>
+    </footer>
+  </div>
+</body>
+</html>

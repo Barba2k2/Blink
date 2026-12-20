@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blink: internet outage monitor for the Mac menu bar</title>
+  <meta name="description" content="Blink watches your connection from the macOS menu bar, tells you what is down and logs every outage. An iPhone companion shows the state of your Mac.">
+  <meta name="theme-color" content="#07080c">
+  <link rel="canonical" href="__SITE_URL__/">
+  <link rel="alternate" hreflang="en" href="__SITE_URL__/">
+  <link rel="alternate" hreflang="pt-BR" href="__SITE_URL__/pt/">
+  <link rel="alternate" hreflang="x-default" href="__SITE_URL__/">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Blink">
+  <meta property="og:title" content="Blink: internet outage monitor for the Mac menu bar">
+  <meta property="og:description" content="Know when your internet drops, what is down and for how long. macOS menu bar app with an iPhone companion.">
+  <meta property="og:url" content="__SITE_URL__/">
+  <meta property="og:image" content="__SITE_URL__/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blink: internet outage monitor for the Mac menu bar">
+  <meta name="twitter:description" content="Know when your internet drops, what is down and for how long.">
+  <meta name="twitter:image" content="__SITE_URL__/assets/og.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Blink",
+    "description": "Internet outage monitor for the macOS menu bar with an iPhone companion.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "macOS 14, iOS 17",
+    "image": "__SITE_URL__/assets/og.png",
+    "url": "__SITE_URL__/",
+    "codeRepository": "__REPO_URL__",
+    "inLanguage": ["en", "pt-BR"]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="./"><img src="assets/icon-192.png" alt="" width="34" height="34">Blink</a>
+      <nav class="top" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#build">Build</a>
+        <a class="lang" href="pt/" hreflang="pt-BR" lang="pt-BR">Português</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div>
+          <h1>Know when your <span>internet drops.</span></h1>
+          <p class="lead">Blink lives in the Mac menu bar, confirms outages, tells you what is down and keeps a history. Your iPhone shows the state of your Mac.</p>
+          <div class="cta">
+            <a class="btn primary" href="__REPO_URL__">View on GitHub</a>
+            <a class="btn" href="#build">Build from source</a>
+          </div>
+          <p class="meta">Native Swift and SwiftUI. Requires macOS 14 and iOS 17.</p>
+        </div>
+        <div class="phone"><img src="assets/iphone-status-en.png" alt="Blink on iPhone showing the Mac is online, with seven-day uptime" width="506" height="1100"></div>
+      </div>
+
+      <section id="features">
+        <h2>What Blink does</h2>
+        <p class="sub">Everything below is in the app today.</p>
+        <div class="grid">
+          <div class="card"><h3>Confirmed outages</h3><p>Checks two control targets every 15 seconds. An outage needs two failed rounds in a row, so one slow request does not raise a false alarm.</p></div>
+          <div class="card"><h3>Says what is down</h3><p>When the connection fails, the diagnosis points at the likely layer instead of just saying "offline".</p></div>
+          <div class="card"><h3>Outage history</h3><p>Every outage is stored with its duration, plus a reliability score over the last 30 days.</p></div>
+          <div class="card"><h3>Speed test</h3><p>Run a speed test from the menu and see the averages. Blink notes when a VPN is likely active.</p></div>
+          <div class="card"><h3>Network info and devices</h3><p>Interface, local IP, router, DNS and public lookup, plus a list of devices found on your network.</p></div>
+          <div class="card"><h3>Alerts that reach you</h3><p>Local notifications, plus ntfy, Pushover or any webhook. You can also add your own endpoints to watch.</p></div>
+        </div>
+      </section>
+
+      <section id="how">
+        <h2>iPhone companion</h2>
+        <p class="sub">The iPhone shows what your Mac reports, with uptime for the last 7 days, outage history and alerts.</p>
+        <ol class="steps">
+          <li><strong>Open Blink on the Mac.</strong><br>It lives in the menu bar.</li>
+          <li><strong>Choose Pair iPhone.</strong><br>The menu shows an 8-digit code, with a button to copy it.</li>
+          <li><strong>Type the code on the iPhone.</strong><br>Both devices must be on the same Wi-Fi network.</li>
+        </ol>
+        <p class="sub" style="margin-top:20px">Messages between the devices are sealed with a key derived from the code, so pair on a network you trust. If the Mac stops answering, the iPhone says "no communication", which is not the same as the internet being down.</p>
+      </section>
+
+      <section id="build">
+        <h2>Build from source</h2>
+        <p class="sub">There is no packaged download yet. Clone the repository and build with Xcode.</p>
+<pre><code>xcodegen generate
+cd Packages/BlinkCore &amp;&amp; swift test
+swiftlint lint --quiet</code></pre>
+        <p class="sub">Then open the generated <code>Blink.xcodeproj</code> and run the <code>BlinkMac</code> or <code>BlinkPhone</code> scheme.</p>
+      </section>
+    </main>
+
+    <footer>
+      <span>Blink</span>
+      <span><a href="__REPO_URL__">Source on GitHub</a> · <a href="pt/" hreflang="pt-BR" lang="pt-BR">Português</a></span>
+    </footer>
+  </div>
+</body>
+</html>
