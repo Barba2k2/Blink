@@ -27,17 +27,19 @@ public struct SignalCodec: Sendable {
     return SymmetricKey(data: derived)
   }
 
-  /// Proof that a peer knows the pairing code: the sender only answers peers that send it.
-  public func hello(for nonce: Data) -> Data {
-    nonce + Data(HMAC<SHA256>.authenticationCode(for: nonce, using: key))
+  /// Proof that a peer knows the pairing code, bound to the sender's fresh challenge so a
+  /// captured hello cannot be replayed on another connection.
+  public func hello(challenge: Data, nonce: Data) -> Data {
+    nonce + Data(HMAC<SHA256>.authenticationCode(for: challenge + nonce, using: key))
   }
 
-  /// Returns the nonce when `hello` was made with the same pairing code.
-  public func nonce(fromHello hello: Data) -> Data? {
+  /// Returns the nonce when `hello` answers `challenge` with the same pairing code.
+  public func nonce(fromHello hello: Data, challenge: Data) -> Data? {
     let nonceLength = SignalNonceHelper.length
     guard hello.count == nonceLength + SHA256.byteCount else { return nil }
-    let nonce = hello.prefix(nonceLength)
-    return HMAC<SHA256>.isValidAuthenticationCode(hello.dropFirst(nonceLength), authenticating: nonce, using: key) ? Data(nonce) : nil
+    let nonce = Data(hello.prefix(nonceLength))
+    let valid = HMAC<SHA256>.isValidAuthenticationCode(hello.dropFirst(nonceLength), authenticating: challenge + nonce, using: key)
+    return valid ? nonce : nil
   }
 
   public func seal(_ message: SignalMessage) throws -> Data {

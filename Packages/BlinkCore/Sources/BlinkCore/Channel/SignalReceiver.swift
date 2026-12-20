@@ -21,6 +21,7 @@ public final class SignalReceiver {
   @ObservationIgnored private var rejected: Set<NWEndpoint> = []
   @ObservationIgnored private var framing = SignalFraming()
   @ObservationIgnored private var lastSequence = 0
+  @ObservationIgnored private var answeredChallenge = false
   @ObservationIgnored var connectionNonce = SignalNonceHelper.generate()
   @ObservationIgnored private var handshake: Task<Void, Never>?
   @ObservationIgnored private var retry: Task<Void, Never>?
@@ -58,6 +59,7 @@ public final class SignalReceiver {
     self.connection = connection
     framing = SignalFraming()
     lastSequence = 0
+    answeredChallenge = false
     connectionNonce = SignalNonceHelper.generate()
     connection.start(queue: .global(qos: .utility))
   }
@@ -90,7 +92,6 @@ public final class SignalReceiver {
     switch state {
     case .ready:
       isConnected = true
-      connection.send(content: SignalFraming.frame(codec.hello(for: connectionNonce)), completion: .contentProcessed { _ in })
       read(connection)
       startHandshake(for: connection, endpoint: endpoint)
     case .failed, .cancelled:
@@ -142,6 +143,12 @@ public final class SignalReceiver {
       return
     }
     for payload in payloads {
+      if !answeredChallenge {
+        answeredChallenge = true
+        let hello = codec.hello(challenge: payload, nonce: connectionNonce)
+        connection.send(content: SignalFraming.frame(hello), completion: .contentProcessed { _ in })
+        continue
+      }
       guard let message = try? codec.open(payload) else {
         reject(connection, endpoint: endpoint)
         return

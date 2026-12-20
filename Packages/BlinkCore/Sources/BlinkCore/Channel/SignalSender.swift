@@ -73,11 +73,13 @@ public actor SignalSender {
       }
     }
     connection.start(queue: .global(qos: .utility))
-    connections[ObjectIdentifier(connection)] = PairedConnection(connection: connection, nonce: nil, framing: SignalFraming())
+    let challenge = SignalNonceHelper.generate()
+    connections[ObjectIdentifier(connection)] = PairedConnection(connection: connection, challenge: challenge, nonce: nil, framing: SignalFraming())
+    connection.send(content: SignalFraming.frame(challenge), completion: .contentProcessed { _ in })
     read(connection)
   }
 
-  /// The first frame a receiver sends is its nonce plus proof of the pairing code; others get nothing.
+  /// The first frame a receiver sends is its nonce plus proof of the pairing code over the sender's challenge; others are dropped.
   private func read(_ connection: NWConnection) {
     connection.receive(minimumIncompleteLength: 1, maximumLength: SignalFraming.maxPayload) { data, _, isComplete, error in
       Task {
@@ -94,7 +96,13 @@ public actor SignalSender {
       drop(connection)
       return
     }
-    if paired.nonce == nil, let first = payloads.first { paired.nonce = codec.nonce(fromHello: first) }
+    if paired.nonce == nil, let first = payloads.first {
+      guard let nonce = codec.nonce(fromHello: first, challenge: paired.challenge) else {
+        drop(connection)
+        return
+      }
+      paired.nonce = nonce
+    }
     connections[key] = paired
   }
 
