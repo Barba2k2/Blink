@@ -67,13 +67,16 @@ struct StatusMenuView: View {
       }
       .glassCard()
       HStack(spacing: 8) {
-        Button("Check now") { Task { await monitor.checkNow() } }
-          .buttonStyle(.borderedProminent)
-          .controlSize(.large)
-          .frame(maxWidth: .infinity)
-        Button("Quit Blink") { NSApplication.shared.terminate(nil) }
-          .buttonStyle(.bordered)
-          .controlSize(.large)
+        Button { Task { await monitor.checkNow() } } label: {
+          Text("Check now").frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.borderedProminent)
+        .controlSize(.large)
+        Button { NSApplication.shared.terminate(nil) } label: {
+          Text("Quit Blink").frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.bordered)
+        .controlSize(.large)
       }
     }
     .padding(14)
