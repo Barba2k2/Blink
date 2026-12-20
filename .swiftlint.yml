@@ -1,0 +1,5 @@
+excluded:
+  - .build
+  - Packages/BlinkCore/.build
+  - Blink.xcodeproj
+line_length: 140

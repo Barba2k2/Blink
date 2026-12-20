@@ -1,0 +1,55 @@
+name: Blink
+options:
+  bundleIdPrefix: app.blink
+  indentWidth: 2
+  tabWidth: 2
+  usesTabs: false
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    GENERATE_INFOPLIST_FILE: YES
+packages:
+  BlinkCore:
+    path: Packages/BlinkCore
+targets:
+  BlinkMac:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources: [Apps/BlinkMac]
+    info:
+      path: Apps/BlinkMac/Info.plist
+      properties:
+        NSBonjourServices: ["_blink._tcp"]
+    dependencies:
+      - package: BlinkCore
+    entitlements:
+      path: Apps/BlinkMac/BlinkMac.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.network.server: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.blink.mac
+        INFOPLIST_KEY_LSUIElement: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Blink
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: Blink scans your local network to list the devices on it.
+  BlinkPhone:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [Apps/BlinkPhone]
+    info:
+      path: Apps/BlinkPhone/Info.plist
+      properties:
+        NSBonjourServices: ["_blink._tcp"]
+    dependencies:
+      - package: BlinkCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.blink.phone
+        INFOPLIST_KEY_CFBundleDisplayName: Blink
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: Blink finds your Mac on the local network to show its connection status.
+        TARGETED_DEVICE_FAMILY: "1"
