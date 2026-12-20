@@ -3,6 +3,8 @@ import { OutageDemoMotion } from './outage-demo-motion.js';
 import { PairingMotion } from './pairing-motion.js';
 import { RevealMotion } from './reveal-motion.js';
 
+document.documentElement.dataset.motionReady = '1';
+
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   try {
     HeroMotion.play();

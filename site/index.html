@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="Know when your internet drops, what is down and for how long.">
   <meta name="twitter:image" content="__SITE_URL__/assets/og.png">
   <link rel="stylesheet" href="assets/style.css">
-  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('motion'); setTimeout(function () { if (!document.documentElement.dataset.motionReady) document.documentElement.classList.remove('motion') }, 3000) }</script>
   <script type="module" src="assets/scripts/main.js"></script>
   <script type="application/ld+json">
   {
