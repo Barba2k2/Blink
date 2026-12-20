@@ -15,53 +15,73 @@ struct StatusMenuView: View {
   @AppStorage("theme") private var theme = ThemeChoice.system
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 8) {
-      Label(StatusTextHelper.title(for: monitor.status), systemImage: StatusSymbolHelper.symbolName(for: monitor.status))
-        .font(.headline)
-      if let checkedAt = monitor.lastCheckedAt {
-        Text("Last check \(checkedAt.formatted(date: .omitted, time: .standard))")
-          .font(.caption)
-          .foregroundStyle(.secondary)
-      }
-      ForEach(monitor.lastRound, id: \.target) { result in
-        Label(result.target.host() ?? result.target.absoluteString, systemImage: result.succeeded ? "checkmark.circle" : "xmark.circle")
-          .font(.caption)
-      }
-      Divider()
-      DiagnosisView(diagnostics: diagnostics) {
-        Task {
-          await monitor.checkNow()
-          await diagnostics.run(internetReachable: monitor.lastRound.contains(where: \.succeeded))
+    VStack(spacing: 10) {
+      StatusHeroView(status: monitor.status, lastCheckedAt: monitor.lastCheckedAt)
+      VStack(alignment: .leading, spacing: 6) {
+        ForEach(monitor.lastRound, id: \.target) { result in
+          Label(
+            result.target.host() ?? result.target.absoluteString,
+            systemImage: result.succeeded ? "checkmark.circle.fill" : "xmark.circle.fill"
+          )
+            .font(.caption)
+            .foregroundStyle(result.succeeded ? Color.green : Color.red)
         }
       }
-      Divider()
-      CustomEndpointsView(settings: monitor.customEndpoints, results: monitor.customResults)
-      Divider()
-      NetworkInfoView(service: networkInfo)
-      Divider()
-      DeviceListView(service: deviceScan, info: networkInfo.info)
-      Divider()
-      PairingView(service: pairing)
-      Divider()
-      IntegrationsView(settings: integrationSettings, dispatcher: integrations)
-      Divider()
-      SpeedTestView(service: speedTests, viaVPN: networkInfo.info?.isVPNLikelyActive ?? false)
-      Divider()
-      ReliabilityView(score: monitor.reliabilityScore)
-      OutageHistoryView(outages: monitor.outages, isAvailable: monitor.isHistoryAvailable)
-      if notifications.permission == .blocked {
+      .glassCard()
+      VStack(alignment: .leading, spacing: 8) {
+        DiagnosisView(diagnostics: diagnostics) {
+          Task {
+            await monitor.checkNow()
+            await diagnostics.run(internetReachable: monitor.lastRound.contains(where: \.succeeded))
+          }
+        }
         Divider()
-        NotificationsBlockedView()
+        CustomEndpointsView(settings: monitor.customEndpoints, results: monitor.customResults)
       }
-      Divider()
-      LaunchAtLoginView(service: launchAtLogin)
-      ThemePickerView(choice: $theme)
-      Divider()
-      Button("Check now") { Task { await monitor.checkNow() } }
-      Button("Quit Blink") { NSApplication.shared.terminate(nil) }
+      .glassCard()
+      VStack(alignment: .leading, spacing: 8) {
+        NetworkInfoView(service: networkInfo)
+        Divider()
+        DeviceListView(service: deviceScan, info: networkInfo.info)
+      }
+      .glassCard()
+      VStack(alignment: .leading, spacing: 8) {
+        PairingView(service: pairing)
+        Divider()
+        IntegrationsView(settings: integrationSettings, dispatcher: integrations)
+      }
+      .glassCard()
+      SpeedTestView(service: speedTests, viaVPN: networkInfo.info?.isVPNLikelyActive ?? false)
+        .glassCard()
+      VStack(alignment: .leading, spacing: 8) {
+        ReliabilityView(score: monitor.reliabilityScore)
+        OutageHistoryView(outages: monitor.outages, isAvailable: monitor.isHistoryAvailable)
+      }
+      .glassCard()
+      if notifications.permission == .blocked {
+        NotificationsBlockedView().glassCard()
+      }
+      VStack(alignment: .leading, spacing: 8) {
+        LaunchAtLoginView(service: launchAtLogin)
+        ThemePickerView(choice: $theme)
+      }
+      .glassCard()
+      HStack(spacing: 8) {
+        Button("Check now") { Task { await monitor.checkNow() } }
+          .buttonStyle(.borderedProminent)
+          .controlSize(.large)
+          .frame(maxWidth: .infinity)
+        Button("Quit Blink") { NSApplication.shared.terminate(nil) }
+          .buttonStyle(.bordered)
+          .controlSize(.large)
+      }
     }
-    .padding(12)
-    .frame(width: 280)
+    .padding(14)
+    .frame(width: 320)
+    .background(alignment: .top) {
+      LinearGradient(colors: [StatusTintHelper.tint(for: monitor.status).opacity(0.3), .clear], startPoint: .top, endPoint: .bottom)
+        .frame(height: 260)
+    }
     .preferredColorScheme(theme.colorScheme)
     .task {
       await notifications.refreshPermission()
