@@ -12,6 +12,16 @@
         }
       }
     },
+    "Auto": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto"
+          }
+        }
+      }
+    },
     "Blink cannot warn you when the connection drops.": {
       "localizations": {
         "pt-BR": {
@@ -28,6 +38,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verificar agora"
+          }
+        }
+      }
+    },
+    "Checking…": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificando…"
+          }
+        }
+      }
+    },
+    "Copied": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiado"
+          }
+        }
+      }
+    },
+    "Copy code": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar código"
           }
         }
       }
@@ -62,6 +102,16 @@
         }
       }
     },
+    "Could not start the local channel.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível iniciar o canal local."
+          }
+        }
+      }
+    },
     "Custom endpoints": {
       "localizations": {
         "pt-BR": {
@@ -72,12 +122,32 @@
         }
       }
     },
+    "Dark": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escuro"
+          }
+        }
+      }
+    },
     "Devices on this network": {
       "localizations": {
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Dispositivos nesta rede"
+          }
+        }
+      }
+    },
+    "Enter this code in Blink on your iPhone:": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digite este código no Blink do seu iPhone:"
           }
         }
       }
@@ -102,6 +172,36 @@
         }
       }
     },
+    "Last check %@": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última verificação %@"
+          }
+        }
+      }
+    },
+    "Light": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claro"
+          }
+        }
+      }
+    },
+    "Media device": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dispositivo de mídia"
+          }
+        }
+      }
+    },
     "Network diagnosis": {
       "localizations": {
         "pt-BR": {
@@ -118,6 +218,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Informações de rede"
+          }
+        }
+      }
+    },
+    "New code (unpairs iPhones)": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novo código (desfaz o pareamento dos iPhones)"
+          }
+        }
+      }
+    },
+    "No internet access": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem acesso à internet"
           }
         }
       }
@@ -162,6 +282,26 @@
         }
       }
     },
+    "Online": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Online"
+          }
+        }
+      }
+    },
+    "Open Wi-Fi settings": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir ajustes de Wi-Fi"
+          }
+        }
+      }
+    },
     "Open notification settings": {
       "localizations": {
         "pt-BR": {
@@ -178,6 +318,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Histórico de quedas"
+          }
+        }
+      }
+    },
+    "Pair iPhone": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parear iPhone"
+          }
+        }
+      }
+    },
+    "Possible camera (estimate)": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Possível câmera (estimativa)"
+          }
+        }
+      }
+    },
+    "Printer": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impressora"
           }
         }
       }
@@ -222,12 +392,12 @@
         }
       }
     },
-    "Schedule": {
+    "Router": {
       "localizations": {
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Agenda"
+            "value": "Roteador"
           }
         }
       }
@@ -242,12 +412,32 @@
         }
       }
     },
+    "Scanned %@. Devices that ignore all connections may not appear.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escaneado às %@. Dispositivos que ignoram todas as conexões podem não aparecer."
+          }
+        }
+      }
+    },
     "Scanning…": {
       "localizations": {
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Escaneando…"
+          }
+        }
+      }
+    },
+    "Schedule": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agenda"
           }
         }
       }
@@ -302,76 +492,6 @@
         }
       }
     },
-    "Auto": {
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Auto"
-          }
-        }
-      }
-    },
-    "Light": {
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Claro"
-          }
-        }
-      }
-    },
-    "Dark": {
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escuro"
-          }
-        }
-      }
-    },
-    "Uses speed.cloudflare.com. Tests with a VPN active are marked.": {
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usa speed.cloudflare.com. Testes com VPN ativa são marcados."
-          }
-        }
-      }
-    },
-    "Checking…": {
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verificando…"
-          }
-        }
-      }
-    },
-    "Online": {
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Online"
-          }
-        }
-      }
-    },
-    "No internet access": {
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sem acesso à internet"
-          }
-        }
-      }
-    },
     "This Mac": {
       "localizations": {
         "pt-BR": {
@@ -382,112 +502,12 @@
         }
       }
     },
-    "Router": {
+    "Uses speed.cloudflare.com. Tests with a VPN active are marked.": {
       "localizations": {
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Roteador"
-          }
-        }
-      }
-    },
-    "Possible camera (estimate)": {
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Possível câmera (estimativa)"
-          }
-        }
-      }
-    },
-    "Last check %@": {
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Última verificação %@"
-          }
-        }
-      }
-    },
-    "Scanned %@. Devices that ignore all connections may not appear.": {
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escaneado às %@. Dispositivos que ignoram todas as conexões podem não aparecer."
-          }
-        }
-      }
-    },
-    "Pair iPhone": {
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Parear iPhone"
-          }
-        }
-      }
-    },
-    "Enter this code in Blink on your iPhone:": {
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Digite este código no Blink do seu iPhone:"
-          }
-        }
-      }
-    },
-    "Could not start the local channel.": {
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não foi possível iniciar o canal local."
-          }
-        }
-      }
-    },
-    "New code (unpairs iPhones)": {
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Novo código (desfaz o pareamento dos iPhones)"
-          }
-        }
-      }
-    },
-    "Open Wi-Fi settings": {
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir ajustes de Wi-Fi"
-          }
-        }
-      }
-    },
-    "Printer": {
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Impressora"
-          }
-        }
-      }
-    },
-    "Media device": {
-      "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dispositivo de mídia"
+            "value": "Usa speed.cloudflare.com. Testes com VPN ativa são marcados."
           }
         }
       }

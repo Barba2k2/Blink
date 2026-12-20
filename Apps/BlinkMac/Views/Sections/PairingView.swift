@@ -14,6 +14,7 @@ struct PairingView: View {
           Text(code)
             .font(.title3.monospacedDigit())
             .textSelection(.enabled)
+          CopyCodeButtonView(code: code)
         } else if service.failed {
           Text("Could not start the local channel.")
             .font(.caption2)
