@@ -21,6 +21,7 @@ public final class SignalReceiver {
   @ObservationIgnored private var rejected: Set<NWEndpoint> = []
   @ObservationIgnored private var framing = SignalFraming()
   @ObservationIgnored private var lastSequence = 0
+  @ObservationIgnored var connectionNonce = SignalNonceHelper.generate()
   @ObservationIgnored private var handshake: Task<Void, Never>?
   @ObservationIgnored private var retry: Task<Void, Never>?
 
@@ -57,6 +58,7 @@ public final class SignalReceiver {
     self.connection = connection
     framing = SignalFraming()
     lastSequence = 0
+    connectionNonce = SignalNonceHelper.generate()
     connection.start(queue: .global(qos: .utility))
   }
 
@@ -69,9 +71,10 @@ public final class SignalReceiver {
     isConnected = false
   }
 
-  /// Accepts a message only if its sequence is newer than the last one on this connection.
+  /// Accepts a message only if it carries this connection's nonce, so a captured message
+  /// replayed on another connection fails, and its sequence is newer than the last one.
   func accept(_ message: SignalMessage) -> Bool {
-    guard message.sequence > lastSequence else { return false }
+    guard message.nonce == connectionNonce, message.sequence > lastSequence else { return false }
     lastSequence = message.sequence
     lastMessage = message
     watchdog.received(at: .now)
@@ -87,6 +90,7 @@ public final class SignalReceiver {
     switch state {
     case .ready:
       isConnected = true
+      connection.send(content: SignalFraming.frame(connectionNonce), completion: .contentProcessed { _ in })
       read(connection)
       startHandshake(for: connection, endpoint: endpoint)
     case .failed, .cancelled:
@@ -142,7 +146,10 @@ public final class SignalReceiver {
         reject(connection, endpoint: endpoint)
         return
       }
-      _ = accept(message)
+      if !accept(message) {
+        reject(connection, endpoint: endpoint)
+        return
+      }
     }
   }
 }

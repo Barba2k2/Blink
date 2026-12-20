@@ -7,7 +7,8 @@ public actor SignalSender {
 
   private let codec: SignalCodec
   private var listener: NWListener?
-  private var connections: [NWConnection] = []
+  /// Each connection only gets messages once it has sent its nonce.
+  private var connections: [ObjectIdentifier: PairedConnection] = [:]
   private var sequence = 0
   private var heartbeat: Task<Void, Never>?
 
@@ -49,16 +50,19 @@ public actor SignalSender {
 
   public func send(_ kind: SignalKind) {
     sequence += 1
-    guard let sealed = try? codec.seal(SignalMessage(kind: kind, sentAt: .now, sequence: sequence)) else { return }
-    let framed = SignalFraming.frame(sealed)
-    for connection in connections { connection.send(content: framed, completion: .contentProcessed { _ in }) }
+    for paired in connections.values {
+      guard let nonce = paired.nonce,
+        let sealed = try? codec.seal(SignalMessage(kind: kind, sentAt: .now, sequence: sequence, nonce: nonce))
+      else { continue }
+      paired.connection.send(content: SignalFraming.frame(sealed), completion: .contentProcessed { _ in })
+    }
   }
 
   public func stop() {
     heartbeat?.cancel()
     listener?.cancel()
-    connections.forEach { $0.cancel() }
-    connections = []
+    connections.values.forEach { $0.connection.cancel() }
+    connections = [:]
   }
 
   private func accept(_ connection: NWConnection) {
@@ -69,10 +73,33 @@ public actor SignalSender {
       }
     }
     connection.start(queue: .global(qos: .utility))
-    connections.append(connection)
+    connections[ObjectIdentifier(connection)] = PairedConnection(connection: connection, nonce: nil, framing: SignalFraming())
+    read(connection)
+  }
+
+  /// The first frame a receiver sends is its nonce.
+  private func read(_ connection: NWConnection) {
+    connection.receive(minimumIncompleteLength: 1, maximumLength: SignalFraming.maxPayload) { data, _, isComplete, error in
+      Task {
+        if let data { await self.consume(data, from: connection) }
+        if error == nil, !isComplete { await self.read(connection) } else { await self.drop(connection) }
+      }
+    }
+  }
+
+  private func consume(_ data: Data, from connection: NWConnection) {
+    let key = ObjectIdentifier(connection)
+    guard var paired = connections[key] else { return }
+    guard let payloads = paired.framing.append(data) else {
+      drop(connection)
+      return
+    }
+    if paired.nonce == nil, let first = payloads.first, first.count == SignalNonceHelper.length { paired.nonce = first }
+    connections[key] = paired
   }
 
   private func drop(_ connection: NWConnection) {
-    connections.removeAll { $0 === connection }
+    connections[ObjectIdentifier(connection)] = nil
+    connection.cancel()
   }
 }
