@@ -1,0 +1,136 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "Looking for your Mac": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Procurando seu Mac"
+          }
+        }
+      }
+    },
+    "Keep Blink open on the Mac, on the same network.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantenha o Blink aberto no Mac, na mesma rede."
+          }
+        }
+      }
+    },
+    "No communication": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem comunicação"
+          }
+        }
+      }
+    },
+    "Your Mac stopped answering. This is not the same as the internet being down.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu Mac parou de responder. Isso não é o mesmo que a internet estar fora do ar."
+          }
+        }
+      }
+    },
+    "Mac is offline": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Mac está offline"
+          }
+        }
+      }
+    },
+    "Blink on your Mac reports no internet.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Blink no seu Mac informa que não há internet."
+          }
+        }
+      }
+    },
+    "Mac is online": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Mac está online"
+          }
+        }
+      }
+    },
+    "Blink on your Mac reports internet.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Blink no seu Mac informa que há internet."
+          }
+        }
+      }
+    },
+    "Pair with your Mac": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parear com o Mac"
+          }
+        }
+      }
+    },
+    "Open Blink on your Mac, choose Pair iPhone and type the 8-digit code.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra o Blink no Mac, escolha Parear iPhone e digite o código de 8 dígitos."
+          }
+        }
+      }
+    },
+    "Code": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código"
+          }
+        }
+      }
+    },
+    "Pair": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parear"
+          }
+        }
+      }
+    },
+    "Unpair": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desparear"
+          }
+        }
+      }
+    }
+  }
+}
