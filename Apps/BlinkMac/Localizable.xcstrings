@@ -471,6 +471,26 @@
           }
         }
       }
+    },
+    "Printer": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impressora"
+          }
+        }
+      }
+    },
+    "Media device": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dispositivo de mídia"
+          }
+        }
+      }
     }
   }
 }
