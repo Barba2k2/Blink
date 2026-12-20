@@ -27,6 +27,8 @@
   <meta name="twitter:description" content="Saiba quando a internet cai, o que caiu e por quanto tempo.">
   <meta name="twitter:image" content="__SITE_URL__/assets/og.png">
   <link rel="stylesheet" href="../assets/style.css">
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
+  <script type="module" src="../assets/scripts/main.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -65,40 +67,54 @@
           </div>
           <p class="meta">Swift e SwiftUI nativos. Requer macOS 14 e iOS 17.</p>
         </div>
-        <div class="phone"><img src="../assets/iphone-status-pt.png" alt="Blink no iPhone mostrando o Mac online, com a disponibilidade dos últimos sete dias" width="506" height="1100"></div>
+        <div class="phone-stage"><span class="ring" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span><div class="phone"><img src="../assets/iphone-status-pt.png" alt="Blink no iPhone mostrando o Mac online, com a disponibilidade dos últimos sete dias" width="506" height="1100"></div></div>
       </div>
 
       <section id="features">
-        <h2>O que o Blink faz</h2>
-        <p class="sub">Tudo abaixo já está no app.</p>
+        <h2 data-reveal>O que o Blink faz</h2>
+        <p class="sub" data-reveal>Tudo abaixo já está no app.</p>
         <div class="grid">
-          <div class="card"><h3>Quedas confirmadas</h3><p>Testa dois alvos de controle a cada 15 segundos. Uma queda exige duas rodadas seguidas com falha, então uma requisição lenta não gera alarme falso.</p></div>
-          <div class="card"><h3>Diz o que caiu</h3><p>Quando a conexão falha, o diagnóstico aponta a camada provável em vez de só dizer "offline".</p></div>
-          <div class="card"><h3>Histórico de quedas</h3><p>Cada queda é guardada com a duração, mais uma nota de confiabilidade dos últimos 30 dias.</p></div>
-          <div class="card"><h3>Teste de velocidade</h3><p>Rode um teste de velocidade pelo menu e veja as médias. O Blink avisa quando uma VPN provavelmente está ativa.</p></div>
-          <div class="card"><h3>Rede e dispositivos</h3><p>Interface, IP local, roteador, DNS e consulta pública, mais a lista de dispositivos encontrados na sua rede.</p></div>
-          <div class="card"><h3>Alertas que chegam até você</h3><p>Notificações locais, mais ntfy, Pushover ou qualquer webhook. Você também pode adicionar seus próprios endpoints para vigiar.</p></div>
+          <div class="card" data-reveal><h3>Quedas confirmadas</h3><p>Testa dois alvos de controle a cada 15 segundos. Uma queda exige duas rodadas seguidas com falha, então uma requisição lenta não gera alarme falso.</p></div>
+          <div class="card" data-reveal><h3>Diz o que caiu</h3><p>Quando a conexão falha, o diagnóstico aponta a camada provável em vez de só dizer "offline".</p></div>
+          <div class="card" data-reveal><h3>Histórico de quedas</h3><p>Cada queda é guardada com a duração, mais uma nota de confiabilidade dos últimos 30 dias.</p></div>
+          <div class="card" data-reveal><h3>Teste de velocidade</h3><p>Rode um teste de velocidade pelo menu e veja as médias. O Blink avisa quando uma VPN provavelmente está ativa.</p></div>
+          <div class="card" data-reveal><h3>Rede e dispositivos</h3><p>Interface, IP local, roteador, DNS e consulta pública, mais a lista de dispositivos encontrados na sua rede.</p></div>
+          <div class="card" data-reveal><h3>Alertas que chegam até você</h3><p>Notificações locais, mais ntfy, Pushover ou qualquer webhook. Você também pode adicionar seus próprios endpoints para vigiar.</p></div>
+        </div>
+      </section>
+
+      <section id="detect">
+        <h2 data-reveal>Como o Blink confirma uma queda</h2>
+        <p class="sub" data-reveal>Uma falha isolada não é uma queda. O Blink espera uma segunda, então uma requisição lenta não gera alarme falso.</p>
+        <div class="detect" data-detect data-reveal>
+          <div class="detect-track" aria-hidden="true"><span class="dot" data-state="ok" data-step="0"></span><span class="dot" data-state="ok" data-step="0"></span><span class="dot" data-state="ok" data-step="0"></span><span class="dot" data-state="ok" data-step="0"></span><span class="dot" data-state="fail" data-step="1"></span><span class="dot" data-state="fail" data-step="2"></span><span class="dot" data-state="ok" data-step="3"></span><span class="dot" data-state="ok" data-step="3"></span><span class="dot" data-state="ok" data-step="3"></span></div>
+          <ol class="detect-notes">
+            <li data-note="0">A cada 15 segundos o Blink testa dois alvos de controle.</li>
+            <li data-note="1">Primeira rodada com falha: ainda não é uma queda.</li>
+            <li data-note="2">Segunda rodada seguida com falha: a queda está confirmada.</li>
+            <li data-note="3">O primeiro sucesso depois disso significa que você voltou a ficar online.</li>
+          </ol>
         </div>
       </section>
 
       <section id="how">
-        <h2>Companheiro para iPhone</h2>
-        <p class="sub">O iPhone mostra o que o seu Mac informa, com a disponibilidade dos últimos 7 dias, o histórico de quedas e alertas.</p>
+        <h2 data-reveal>Companheiro para iPhone</h2>
+        <p class="sub" data-reveal>O iPhone mostra o que o seu Mac informa, com a disponibilidade dos últimos 7 dias, o histórico de quedas e alertas.</p>
         <ol class="steps">
-          <li><strong>Abra o Blink no Mac.</strong><br>Ele fica na barra de menus.</li>
-          <li><strong>Escolha Parear iPhone.</strong><br>O menu mostra um código de 8 dígitos, com botão para copiar.</li>
-          <li><strong>Digite o código no iPhone.</strong><br>Os dois aparelhos precisam estar na mesma rede Wi-Fi.</li>
+          <li data-reveal><strong>Abra o Blink no Mac.</strong><br>Ele fica na barra de menus.</li>
+          <li data-reveal><strong>Escolha Parear iPhone.</strong><br>O menu mostra um código de 8 dígitos, com botão para copiar.</li>
+          <li data-reveal><strong>Digite o código no iPhone.</strong><br>Os dois aparelhos precisam estar na mesma rede Wi-Fi.<div class="code-boxes" aria-hidden="true"><span class="code-box">1</span><span class="code-box">2</span><span class="code-box">3</span><span class="code-box">4</span><span class="code-box">5</span><span class="code-box">6</span><span class="code-box">7</span><span class="code-box">8</span></div></li>
         </ol>
-        <p class="sub" style="margin-top:20px">As mensagens entre os aparelhos são protegidas com uma chave derivada do código, então pareie numa rede de confiança. Se o Mac parar de responder, o iPhone mostra "sem comunicação", o que não é o mesmo que a internet estar fora do ar.</p>
+        <p class="sub" data-reveal style="margin-top:20px">As mensagens entre os aparelhos são protegidas com uma chave derivada do código, então pareie numa rede de confiança. Se o Mac parar de responder, o iPhone mostra "sem comunicação", o que não é o mesmo que a internet estar fora do ar.</p>
       </section>
 
       <section id="build">
-        <h2>Compilar do código-fonte</h2>
-        <p class="sub">Ainda não há download pronto. Clone o repositório e compile com o Xcode.</p>
-<pre><code>xcodegen generate
+        <h2 data-reveal>Compilar do código-fonte</h2>
+        <p class="sub" data-reveal>Ainda não há download pronto. Clone o repositório e compile com o Xcode.</p>
+<pre data-reveal><code>xcodegen generate
 cd Packages/BlinkCore &amp;&amp; swift test
 swiftlint lint --quiet</code></pre>
-        <p class="sub">Depois abra o <code>Blink.xcodeproj</code> gerado e rode o esquema <code>BlinkMac</code> ou <code>BlinkPhone</code>.</p>
+        <p class="sub" data-reveal>Depois abra o <code>Blink.xcodeproj</code> gerado e rode o esquema <code>BlinkMac</code> ou <code>BlinkPhone</code>.</p>
       </section>
     </main>
 

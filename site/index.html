@@ -27,6 +27,8 @@
   <meta name="twitter:description" content="Know when your internet drops, what is down and for how long.">
   <meta name="twitter:image" content="__SITE_URL__/assets/og.png">
   <link rel="stylesheet" href="assets/style.css">
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
+  <script type="module" src="assets/scripts/main.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -65,40 +67,54 @@
           </div>
           <p class="meta">Native Swift and SwiftUI. Requires macOS 14 and iOS 17.</p>
         </div>
-        <div class="phone"><img src="assets/iphone-status-en.png" alt="Blink on iPhone showing the Mac is online, with seven-day uptime" width="506" height="1100"></div>
+        <div class="phone-stage"><span class="ring" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span><div class="phone"><img src="assets/iphone-status-en.png" alt="Blink on iPhone showing the Mac is online, with seven-day uptime" width="506" height="1100"></div></div>
       </div>
 
       <section id="features">
-        <h2>What Blink does</h2>
-        <p class="sub">Everything below is in the app today.</p>
+        <h2 data-reveal>What Blink does</h2>
+        <p class="sub" data-reveal>Everything below is in the app today.</p>
         <div class="grid">
-          <div class="card"><h3>Confirmed outages</h3><p>Checks two control targets every 15 seconds. An outage needs two failed rounds in a row, so one slow request does not raise a false alarm.</p></div>
-          <div class="card"><h3>Says what is down</h3><p>When the connection fails, the diagnosis points at the likely layer instead of just saying "offline".</p></div>
-          <div class="card"><h3>Outage history</h3><p>Every outage is stored with its duration, plus a reliability score over the last 30 days.</p></div>
-          <div class="card"><h3>Speed test</h3><p>Run a speed test from the menu and see the averages. Blink notes when a VPN is likely active.</p></div>
-          <div class="card"><h3>Network info and devices</h3><p>Interface, local IP, router, DNS and public lookup, plus a list of devices found on your network.</p></div>
-          <div class="card"><h3>Alerts that reach you</h3><p>Local notifications, plus ntfy, Pushover or any webhook. You can also add your own endpoints to watch.</p></div>
+          <div class="card" data-reveal><h3>Confirmed outages</h3><p>Checks two control targets every 15 seconds. An outage needs two failed rounds in a row, so one slow request does not raise a false alarm.</p></div>
+          <div class="card" data-reveal><h3>Says what is down</h3><p>When the connection fails, the diagnosis points at the likely layer instead of just saying "offline".</p></div>
+          <div class="card" data-reveal><h3>Outage history</h3><p>Every outage is stored with its duration, plus a reliability score over the last 30 days.</p></div>
+          <div class="card" data-reveal><h3>Speed test</h3><p>Run a speed test from the menu and see the averages. Blink notes when a VPN is likely active.</p></div>
+          <div class="card" data-reveal><h3>Network info and devices</h3><p>Interface, local IP, router, DNS and public lookup, plus a list of devices found on your network.</p></div>
+          <div class="card" data-reveal><h3>Alerts that reach you</h3><p>Local notifications, plus ntfy, Pushover or any webhook. You can also add your own endpoints to watch.</p></div>
+        </div>
+      </section>
+
+      <section id="detect">
+        <h2 data-reveal>How Blink confirms an outage</h2>
+        <p class="sub" data-reveal>One failed check is not an outage. Blink waits for a second one, so a slow request does not raise a false alarm.</p>
+        <div class="detect" data-detect data-reveal>
+          <div class="detect-track" aria-hidden="true"><span class="dot" data-state="ok" data-step="0"></span><span class="dot" data-state="ok" data-step="0"></span><span class="dot" data-state="ok" data-step="0"></span><span class="dot" data-state="ok" data-step="0"></span><span class="dot" data-state="fail" data-step="1"></span><span class="dot" data-state="fail" data-step="2"></span><span class="dot" data-state="ok" data-step="3"></span><span class="dot" data-state="ok" data-step="3"></span><span class="dot" data-state="ok" data-step="3"></span></div>
+          <ol class="detect-notes">
+            <li data-note="0">Every 15 seconds Blink checks two control targets.</li>
+            <li data-note="1">First failed round: not an outage yet.</li>
+            <li data-note="2">Second failed round in a row: the outage is confirmed.</li>
+            <li data-note="3">The first success after that means you are back online.</li>
+          </ol>
         </div>
       </section>
 
       <section id="how">
-        <h2>iPhone companion</h2>
-        <p class="sub">The iPhone shows what your Mac reports, with uptime for the last 7 days, outage history and alerts.</p>
+        <h2 data-reveal>iPhone companion</h2>
+        <p class="sub" data-reveal>The iPhone shows what your Mac reports, with uptime for the last 7 days, outage history and alerts.</p>
         <ol class="steps">
-          <li><strong>Open Blink on the Mac.</strong><br>It lives in the menu bar.</li>
-          <li><strong>Choose Pair iPhone.</strong><br>The menu shows an 8-digit code, with a button to copy it.</li>
-          <li><strong>Type the code on the iPhone.</strong><br>Both devices must be on the same Wi-Fi network.</li>
+          <li data-reveal><strong>Open Blink on the Mac.</strong><br>It lives in the menu bar.</li>
+          <li data-reveal><strong>Choose Pair iPhone.</strong><br>The menu shows an 8-digit code, with a button to copy it.</li>
+          <li data-reveal><strong>Type the code on the iPhone.</strong><br>Both devices must be on the same Wi-Fi network.<div class="code-boxes" aria-hidden="true"><span class="code-box">1</span><span class="code-box">2</span><span class="code-box">3</span><span class="code-box">4</span><span class="code-box">5</span><span class="code-box">6</span><span class="code-box">7</span><span class="code-box">8</span></div></li>
         </ol>
-        <p class="sub" style="margin-top:20px">Messages between the devices are sealed with a key derived from the code, so pair on a network you trust. If the Mac stops answering, the iPhone says "no communication", which is not the same as the internet being down.</p>
+        <p class="sub" data-reveal style="margin-top:20px">Messages between the devices are sealed with a key derived from the code, so pair on a network you trust. If the Mac stops answering, the iPhone says "no communication", which is not the same as the internet being down.</p>
       </section>
 
       <section id="build">
-        <h2>Build from source</h2>
-        <p class="sub">There is no packaged download yet. Clone the repository and build with Xcode.</p>
-<pre><code>xcodegen generate
+        <h2 data-reveal>Build from source</h2>
+        <p class="sub" data-reveal>There is no packaged download yet. Clone the repository and build with Xcode.</p>
+<pre data-reveal><code>xcodegen generate
 cd Packages/BlinkCore &amp;&amp; swift test
 swiftlint lint --quiet</code></pre>
-        <p class="sub">Then open the generated <code>Blink.xcodeproj</code> and run the <code>BlinkMac</code> or <code>BlinkPhone</code> scheme.</p>
+        <p class="sub" data-reveal>Then open the generated <code>Blink.xcodeproj</code> and run the <code>BlinkMac</code> or <code>BlinkPhone</code> scheme.</p>
       </section>
     </main>
 
