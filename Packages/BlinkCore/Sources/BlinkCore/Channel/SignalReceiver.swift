@@ -8,13 +8,12 @@ import Observation
 @MainActor
 @Observable
 public final class SignalReceiver {
-  public static let handshakeTimeout: Duration = .seconds(10)
-
   public private(set) var lastMessage: SignalMessage?
   public private(set) var watchdog = SilenceWatchdog()
   public private(set) var isConnected = false
 
   @ObservationIgnored private let codec: SignalCodec
+  @ObservationIgnored private let handshakeTimeout: Duration
   @ObservationIgnored private var browser: NWBrowser?
   @ObservationIgnored private var connection: NWConnection?
   @ObservationIgnored private var candidates: [NWEndpoint] = []
@@ -26,8 +25,9 @@ public final class SignalReceiver {
   @ObservationIgnored private var handshake: Task<Void, Never>?
   @ObservationIgnored private var retry: Task<Void, Never>?
 
-  public init(pairingCode: String, watchdog: SilenceWatchdog = SilenceWatchdog()) {
+  public init(pairingCode: String, watchdog: SilenceWatchdog = SilenceWatchdog(), handshakeTimeout: Duration = .seconds(10)) {
     codec = SignalCodec(pairingCode: pairingCode)
+    self.handshakeTimeout = handshakeTimeout
     self.watchdog = watchdog
   }
 
@@ -108,7 +108,7 @@ public final class SignalReceiver {
   private func startHandshake(for connection: NWConnection, endpoint: NWEndpoint) {
     handshake?.cancel()
     handshake = Task {
-      try? await Task.sleep(for: Self.handshakeTimeout)
+      try? await Task.sleep(for: handshakeTimeout)
       guard !Task.isCancelled, self.connection === connection, lastSequence == 0 else { return }
       reject(connection, endpoint: endpoint)
     }
