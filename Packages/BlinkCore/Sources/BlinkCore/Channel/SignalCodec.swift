@@ -1,21 +1,30 @@
+import CommonCrypto
 import CryptoKit
 import Foundation
 
 /// Messages are AES-GCM sealed with a key derived from the pairing code, and rejected when
-/// older than `maxAge`, which limits replays. With a short code the key is only as strong
-/// as the code: pair on a trusted network.
+/// older than `maxAge`, which limits replays. The short code still caps the key's strength:
+/// the slow KDF raises the cost of guessing it, it does not remove the risk. Pair on a trusted network.
 public struct SignalCodec: Sendable {
   private let key: SymmetricKey
   private let maxAge: TimeInterval
 
   public init(pairingCode: String, maxAge: TimeInterval = 30) {
-    key = HKDF<SHA256>.deriveKey(
-      inputKeyMaterial: SymmetricKey(data: Data(pairingCode.utf8)),
-      salt: Data("blink.pairing.v1".utf8),
-      info: Data("signal".utf8),
-      outputByteCount: 32
-    )
+    key = Self.deriveKey(pairingCode)
     self.maxAge = maxAge
+  }
+
+  /// PBKDF2 with a high iteration count makes each guess of the short code expensive for
+  /// an attacker who captured a message. The salt is fixed because the code is all the peers share.
+  private static func deriveKey(_ code: String) -> SymmetricKey {
+    let salt = Array("blink.pairing.v1".utf8)
+    var derived = [UInt8](repeating: 0, count: 32)
+    let password = Array(code.utf8).map { Int8(bitPattern: $0) }
+    CCKeyDerivationPBKDF(
+      CCPBKDFAlgorithm(kCCPBKDF2), password, password.count, salt, salt.count,
+      CCPseudoRandomAlgorithm(kCCPRFHmacAlgSHA256), 600_000, &derived, derived.count
+    )
+    return SymmetricKey(data: derived)
   }
 
   public func seal(_ message: SignalMessage) throws -> Data {
