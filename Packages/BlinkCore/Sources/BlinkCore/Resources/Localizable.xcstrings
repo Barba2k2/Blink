@@ -1,0 +1,166 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "No internet access": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem acesso à internet"
+          }
+        }
+      }
+    },
+    "The control checks are failing. The outage is being recorded.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As verificações de controle estão falhando. A queda está sendo registrada."
+          }
+        }
+      }
+    },
+    "Connection restored": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conexão restabelecida"
+          }
+        }
+      }
+    },
+    "Back online after %@.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De volta ao ar após %@."
+          }
+        }
+      }
+    },
+    "Internet reachable": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Internet acessível"
+          }
+        }
+      }
+    },
+    "Mac, router and internet are all answering.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac, roteador e internet estão respondendo."
+          }
+        }
+      }
+    },
+    "Mac disconnected from the network": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac desconectado da rede"
+          }
+        }
+      }
+    },
+    "Interface %@ has no usable route.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A interface %@ não tem rota utilizável."
+          }
+        }
+      }
+    },
+    "No network interface has a usable route.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhuma interface de rede tem rota utilizável."
+          }
+        }
+      }
+    },
+    "Router not answering": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roteador não responde"
+          }
+        }
+      }
+    },
+    "The router at %@ did not respond. This can also happen if Local Network access is denied for Blink.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O roteador em %@ não respondeu. Isso também acontece se o acesso à Rede Local estiver negado para o Blink."
+          }
+        }
+      }
+    },
+    "Connected, but no internet": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectado, mas sem internet"
+          }
+        }
+      }
+    },
+    "The router at %@ answers, but the control checks fail. The problem is probably past the router.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O roteador em %@ responde, mas as verificações de controle falham. O problema provavelmente está depois do roteador."
+          }
+        }
+      }
+    },
+    "Inconclusive": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inconclusivo"
+          }
+        }
+      }
+    },
+    "Blink could not find the router to test. The failing stage is unknown.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Blink não encontrou o roteador para testar. Não se sabe em qual etapa falha."
+          }
+        }
+      }
+    },
+    "The router check did not run. The failing stage is unknown.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A verificação do roteador não rodou. Não se sabe em qual etapa falha."
+          }
+        }
+      }
+    }
+  }
+}

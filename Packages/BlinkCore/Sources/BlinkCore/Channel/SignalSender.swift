@@ -74,7 +74,9 @@ public actor SignalSender {
     }
     connection.start(queue: .global(qos: .utility))
     let challenge = SignalNonceHelper.generate()
-    connections[ObjectIdentifier(connection)] = PairedConnection(connection: connection, challenge: challenge, nonce: nil, framing: SignalFraming())
+    connections[ObjectIdentifier(connection)] = PairedConnection(
+      connection: connection, challenge: challenge, nonce: nil, framing: SignalFraming()
+    )
     connection.send(content: SignalFraming.frame(challenge), completion: .contentProcessed { _ in })
     read(connection)
   }
