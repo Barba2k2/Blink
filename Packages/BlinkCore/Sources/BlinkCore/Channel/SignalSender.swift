@@ -77,7 +77,7 @@ public actor SignalSender {
     read(connection)
   }
 
-  /// The first frame a receiver sends is its nonce.
+  /// The first frame a receiver sends is its nonce plus proof of the pairing code; others get nothing.
   private func read(_ connection: NWConnection) {
     connection.receive(minimumIncompleteLength: 1, maximumLength: SignalFraming.maxPayload) { data, _, isComplete, error in
       Task {
@@ -94,7 +94,7 @@ public actor SignalSender {
       drop(connection)
       return
     }
-    if paired.nonce == nil, let first = payloads.first, first.count == SignalNonceHelper.length { paired.nonce = first }
+    if paired.nonce == nil, let first = payloads.first { paired.nonce = codec.nonce(fromHello: first) }
     connections[key] = paired
   }
 

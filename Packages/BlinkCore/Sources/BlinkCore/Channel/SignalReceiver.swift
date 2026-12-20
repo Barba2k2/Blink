@@ -90,7 +90,7 @@ public final class SignalReceiver {
     switch state {
     case .ready:
       isConnected = true
-      connection.send(content: SignalFraming.frame(connectionNonce), completion: .contentProcessed { _ in })
+      connection.send(content: SignalFraming.frame(codec.hello(for: connectionNonce)), completion: .contentProcessed { _ in })
       read(connection)
       startHandshake(for: connection, endpoint: endpoint)
     case .failed, .cancelled:

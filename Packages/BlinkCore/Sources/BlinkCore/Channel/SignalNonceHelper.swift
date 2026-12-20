@@ -1,12 +1,10 @@
 import Foundation
-import Security
 
 enum SignalNonceHelper {
   static let length = 16
 
   static func generate() -> Data {
-    var bytes = [UInt8](repeating: 0, count: length)
-    _ = SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes)
-    return Data(bytes)
+    var generator = SystemRandomNumberGenerator()
+    return Data((0..<length).map { _ in UInt8.random(in: .min ... .max, using: &generator) })
   }
 }
